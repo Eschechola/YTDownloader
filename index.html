@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="glass-card header-stats">
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <h2 id="main-status">VÍDEOS ENCONTRADOS</h2>
+            </div>
+            <div class="stats-group">
+                <div class="stat-item">
+                    <span class="stat-label">Na Fila</span>
+                    <span class="stat-value" id="count-queue">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label" style="color: var(--success)">Baixados</span>
+                    <span class="stat-value status-success" id="count-downloaded">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label" style="color: var(--error)">Erros</span>
+                    <span class="stat-value status-error" id="count-errors">1</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="glass-card">
+            <div class="config-grid">
+                <div class="input-box">
+                    <label for="download-path">Diretório de Download</label>
+                    <input type="text" id="download-path" value="C:\YoutubeDownloader\Downloads" readonly>
+                </div>
+                <div class="input-box">
+                    <label for="download-type">Formato de Saída</label>
+                    <select id="download-type">
+                        <option value="mp4-playlist">Playlist (.mp4)</option>
+                        <option value="mp4-single">Vídeo Único (.mp4)</option>
+                        <option value="mp3">Apenas Áudio (.mp3)</option>
+                    </select>
+                </div>
+                <div class="input-box full">
+                    <label for="youtube-link">Link do Vídeo ou Playlist</label>
+                    <input type="text" id="youtube-link" placeholder="Cole o link do YouTube aqui..." value="https://youtube.com/playlist?list=PLJ8E1oONCGCSU4">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="search-btn" class="btn btn-secondary">
+                    <span>🔍</span> Pesquisar
+                </button>
+                <button id="download-btn" class="btn btn-primary">
+                    <span>📥</span> Baixar Tudo
+                </button>
+            </div>
+        </section>
+
+        <section class="results-container">
+            <h3 style="margin-left: 10px; font-size: 0.9rem; color: var(--text-muted);">RESULTADOS DA BUSCA</h3>
+            <div class="results-list" id="results-list">
+                
+                <!-- Item Verde (Baixado) -->
+                <div class="video-card">
+                    <div class="video-info">
+                        <span class="video-title status-success">Legião Urbana - Tempo Perdido</span>
+                    </div>
+                    <span class="status-tag tag-success">Baixado</span>
+                </div>
+
+                <!-- Item Vermelho (Não Baixado / Erro) -->
+                <div class="video-card">
+                    <div class="video-info">
+                        <span class="video-title status-error">Titãs - Pra dizer Adeus</span>
+                    </div>
+                    <span class="status-tag tag-error">Não Baixado</span>
+                </div>
+
+                <!-- Item Neutro (Sem Ação / Pendente) -->
+                <div class="video-card">
+                    <div class="video-info">
+                        <span class="video-title status-pending">Charlie Brown Jr. - Só Os Loucos Sabem</span>
+                    </div>
+                    <span class="status-tag tag-pending">Sem Ação</span>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
